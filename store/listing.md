@@ -74,7 +74,7 @@ PRIVATE BY DESIGN
 SETUP
 To open local files, go to the extension's Details page and turn on "Allow access to file URLs". The welcome page after install walks you through it.
 
-Open source, based on md-reader 2.x (MIT License). Source code: https://github.com/kuotungtsai/AnyRead
+Open source (MIT License): https://github.com/kuotungtsai/AnyRead
 ```
 
 **Category**：`Developer Tools`
@@ -142,7 +142,7 @@ AnyRead 讓你在 Chrome 裡瀏覽電腦上的資料夾，直接看裡面的檔�
 使用前設定
 要開啟本機檔案，請到擴充功能的「詳細資料」開啟「允許存取檔案網址」。安裝後的歡迎頁會一步步帶你設定。
 
-開源專案，基於 md-reader 2.x（MIT 授權）修改。原始碼：https://github.com/kuotungtsai/AnyRead
+開放原始碼（MIT 授權）：https://github.com/kuotungtsai/AnyRead
 ```
 
 ---

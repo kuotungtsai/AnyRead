@@ -21,7 +21,7 @@ import { renderSheets, renderTable } from '@/core/table-view'
 import { readXlsx } from '@/core/xlsx'
 import { readOffice } from '@/core/office'
 import { officeLabels, renderOffice } from '@/core/office-view'
-import { isOfficeName, isPageName } from '@/core/file-types'
+import { isNetworkFile, isOfficeName, isPageName } from '@/core/file-types'
 import { inFolderFrame } from '@/core/files'
 import { toTheme } from '@/shared'
 
@@ -82,7 +82,10 @@ async function main() {
     if (!res.ok && res.status !== 0) throw new Error(String(res.status))
     bytes = await readLimited(res, PAGE_MAX_BYTES)
   } catch {
-    content.textContent = t('preview_error')
+    // Chrome does not let an extension read files on a network share
+    content.textContent = t(
+      isNetworkFile(url.href) ? 'network_share_blocked' : 'preview_error',
+    )
     return
   }
   if (!bytes) {

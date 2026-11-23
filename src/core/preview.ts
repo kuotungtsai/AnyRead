@@ -8,7 +8,7 @@
  */
 import Ele from './ele'
 import className from '@/config/class-name'
-import { fileName, isOfficeName, isPageName } from './file-types'
+import { fileName, isNetworkFile, isOfficeName, isPageName } from './file-types'
 import { headingIndex, isSameFile, previewTarget } from './links'
 import { safeCall } from './runtime'
 import { isTableName, isWorkbookName } from './table'
@@ -32,6 +32,8 @@ export interface PreviewLabels {
   resize: string
   loading: string
   error: string
+  /** a file on a network share, which Chrome does not let an extension read */
+  networkShare: string
   /** a file too large to show in the pane */
   tooLarge: string
   table: TableLabels
@@ -248,7 +250,11 @@ export function createLinkPreview(opts: PreviewOptions) {
     const source = await readFile(file)
     if (current !== url) return // another link was clicked meanwhile
     if (source === null || source.tooLarge) {
-      content.textContent = source ? labels.tooLarge : labels.error
+      content.textContent = source
+        ? labels.tooLarge
+        : isNetworkFile(file)
+        ? labels.networkShare
+        : labels.error
       return
     }
     if (isOfficeName(file)) {

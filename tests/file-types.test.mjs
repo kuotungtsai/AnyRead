@@ -190,3 +190,13 @@ test('project root in the folder page address', async () => {
   assert.ok(!isInside(top, deep))
   assert.ok(!isInside('file:///C:/p2/', 'file:///C:/p/'))
 })
+
+test('a file on a network share is told apart from a local one', async () => {
+  const { isNetworkFile } = await import('./.build/file-types.mjs')
+  assert.ok(isNetworkFile('file://server/share/deck.pptx'))
+  assert.ok(isNetworkFile('file://127.0.0.1/D$/a.csv'))
+  assert.ok(!isNetworkFile('file:///C:/docs/deck.pptx'))
+  assert.ok(!isNetworkFile('file://localhost/C:/docs/a.csv'))
+  assert.ok(!isNetworkFile('https://example.com/a.csv'))
+  assert.ok(!isNetworkFile('not a url'))
+})

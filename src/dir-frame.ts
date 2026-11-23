@@ -20,6 +20,7 @@ import {
   isOfficeName,
   isPageName,
   isInside,
+  isNetworkFile,
   isTableName,
   parentFolder,
   rootFromHash,
@@ -388,10 +389,12 @@ async function topMode() {
       results.append(head)
       const list = await allFiles()
       let total = 0
+      let unread = 0
       for (const e of list) {
         if (run !== searchRun) return
         const text = await readText(e.url)
         if (run !== searchRun) return
+        if (text === null) unread++
         if (!text) continue
         for (const m of findMatches(text, q, 3)) {
           if (total >= 200) break
@@ -399,8 +402,12 @@ async function topMode() {
           results.append(hitRow(e, m, q))
         }
       }
+      // on a network share Chrome lets no file be read: say so, not "none"
+      const blocked = !total && unread && unread === list.length
       head.textContent = total
         ? `${t('dir_search_found')}: ${total}`
+        : blocked && isNetworkFile(cur)
+        ? t('network_share_search')
         : t('dir_search_none')
     }
     let searchTimer: number = null

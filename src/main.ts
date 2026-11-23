@@ -242,6 +242,7 @@ function main(data: Data) {
       resize: localize('preview_resize'),
       loading: localize('preview_loading'),
       error: localize('preview_error'),
+      networkShare: localize('network_share_blocked'),
       tooLarge: localize('preview_too_large'),
       table: {
         size: localize('table_size'),

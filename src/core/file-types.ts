@@ -390,3 +390,18 @@ export function rootHash(here: string, root: string): string {
   const n = depth(here) - depth(root)
   return n > 0 ? '#root=' + '../'.repeat(n) : ''
 }
+
+/**
+ * true for a file on a network share (file://server/share/...). Chrome lets
+ * you open such an address but does not let an extension read the file, so
+ * the pane and the table page cannot show it. Opened through a drive letter
+ * mapped to the share, the same file reads fine.
+ */
+export function isNetworkFile(url: string): boolean {
+  try {
+    const u = new URL(url)
+    return u.protocol === 'file:' && !!u.hostname
+  } catch {
+    return false
+  }
+}

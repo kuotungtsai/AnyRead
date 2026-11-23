@@ -54,6 +54,7 @@ const SPECS = {
   math: () => [w('mathtest'), out('math')], // $, $$, ```math and $`...`$ formulas
   config: () => [w('configtest'), out('config')], // JSON, YAML, TOML, dotfiles, logs; hidden files
   office: () => [w('officetest'), out('office')], // Word and PowerPoint
+  netshare: () => [w('officetest'), out('netshare')], // files on a network share explain why they cannot be read
   openhere: () => [w('pane'), out('openhere')], // the pane's "Open here"
   pane: () => [w('pane'), out('pane')], // the linked-file pane
   paneall: () => [w('paneall'), out('paneall')], // every kind of file in the split view

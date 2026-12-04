@@ -42,6 +42,7 @@ export default {
   EDITOR_STATUS: p`editor-status`,
   EDITOR_TEXTAREA: p`editor-textarea`,
   EDITOR_TOOLS: p`editor-tools`,
+  EDITOR_COLORS: p`editor-colors`,
   EXPORT_BTN: p`btn--export`,
   EXPORT_MENU: p`export-menu`,
   TOAST: p`toast`,

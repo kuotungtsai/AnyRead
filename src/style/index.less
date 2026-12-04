@@ -969,6 +969,62 @@ body.md-reader {
       font-family: ui-monospace, Consolas, monospace;
       font-size: 11px;
     }
+    .tool-strike {
+      text-decoration: line-through;
+    }
+    .tool-mark {
+      color: #1e2530;
+      background: var(--color-mark);
+      &:hover {
+        color: #1e2530;
+        background: var(--color-mark);
+      }
+    }
+    .tool-color {
+      font-weight: 700;
+      text-decoration: underline 3px #e5484d;
+      text-underline-offset: 3px;
+    }
+  }
+  .md-reader__editor-tools {
+    position: relative;
+  }
+  .md-reader__editor-colors {
+    position: absolute;
+    top: calc(100% - 2px);
+    z-index: 3;
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16);
+    button[data-color] {
+      min-width: 24px;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 2px solid var(--color-bg);
+      border-radius: 50%;
+      background: var(--swatch);
+      box-shadow: 0 0 0 1px var(--color-border);
+      &:hover {
+        border-color: var(--color-bg);
+        background: var(--swatch);
+        box-shadow: 0 0 0 2px var(--color-primary);
+      }
+    }
+    button[data-color=''] {
+      width: auto;
+      padding: 0 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      background: none;
+      &:hover {
+        background: var(--color-side-bg);
+      }
+    }
   }
 
   /* ---------- print / save as PDF ---------- */

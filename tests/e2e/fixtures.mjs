@@ -635,6 +635,12 @@ export function makeFixtures(root) {
   put('escraw/doc.pdf', samplePdf('Made-up PDF for the Esc test'))
   put('escraw/a.md', '# A\n\nA plain page.\n')
 
+  // edittest: words for the editor's formatting buttons
+  put(
+    'edittest/note.md',
+    '# Note\n\nalpha beta gamma delta\n\nThe plan is ready.\n',
+  )
+
   // mathtest: every way GitHub writes math, and code that only looks like it
   put(
     'mathtest/math.md',

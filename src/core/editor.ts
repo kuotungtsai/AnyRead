@@ -131,12 +131,89 @@ export function createEditor(opts: EditorOptions) {
     else wrap('`', '`', 'code')
   }
 
+  /* ---------- text color ---------- */
+  // Markdown has no color, so it is a little HTML. One span per color, and a
+  // second color replaces the first instead of nesting spans.
+  const SPAN_OPEN = /<span style="color:[^"<>]*">$/
+  const SPAN_WHOLE = /^<span style="color:[^"<>]*">([\s\S]*)<\/span>$/
+  const SPAN_ANY = /<span style="color:[^"<>]*">([\s\S]*?)<\/span>/g
+  const CLOSE = '</span>'
+
+  function setColor(color: string) {
+    const { selectionStart: s, selectionEnd: e, value } = ta
+    const open = color ? `<span style="color:${color}">` : ''
+    const close = color ? CLOSE : ''
+    const before = SPAN_OPEN.exec(value.slice(0, s))
+    let from = s
+    let to = e
+    let text = value.slice(s, e)
+    if (before && value.startsWith(CLOSE, e)) {
+      // the words inside a color span: take the span itself
+      from = s - before[0].length
+      to = e + CLOSE.length
+    } else {
+      const whole = SPAN_WHOLE.exec(text)
+      if (whole && !whole[1].includes('<span')) text = whole[1]
+      else if (!color) text = text.replace(SPAN_ANY, '$1')
+      else if (!text) text = labels.tools.color || 'text'
+    }
+    if (!color && from === s && to === e && text === value.slice(s, e)) return
+    replaceRange(from, to, open + text + close)
+    ta.setSelectionRange(from + open.length, from + open.length + text.length)
+  }
+
+  // mid tones, readable on the light and the dark themes
+  const COLORS: Array<[name: string, color: string]> = [
+    ['red', '#e5484d'],
+    ['orange', '#e0790b'],
+    ['green', '#2f9e44'],
+    ['blue', '#3b82f6'],
+    ['purple', '#a855f7'],
+    ['gray', '#868e96'],
+  ]
+  const palette = new Ele<HTMLElement>('div', {
+    className: className.EDITOR_COLORS,
+  })
+  palette.hide()
+  const paletteOpen = () => palette.ele.style.display !== 'none'
+  const closePalette = () => palette.hide()
+  ;[...COLORS, ['none', ''] as [string, string]].forEach(([name, color]) => {
+    const btn = new Ele<HTMLButtonElement>('button', {
+      title: labels.tools[`color_${name}`] || name,
+    })
+    btn.ele.dataset.color = color
+    if (color) btn.ele.style.setProperty('--swatch', color)
+    else btn.textContent = labels.tools.color_none || 'none'
+    btn.on('mousedown', (e: Event) => e.preventDefault())
+    btn.on('click', () => {
+      closePalette()
+      setColor(color)
+    })
+    palette.append(btn)
+  })
+  function togglePalette() {
+    if (paletteOpen()) return closePalette()
+    // under the color button
+    const btn = tools.ele.querySelector<HTMLElement>('.tool-color')
+    palette.ele.style.left = `${btn ? btn.offsetLeft : 0}px`
+    palette.show()
+  }
+  document.addEventListener('mousedown', (e: MouseEvent) => {
+    const target = e.target as HTMLElement
+    if (!paletteOpen() || palette.ele.contains(target)) return
+    if (target.closest?.('.tool-color')) return
+    closePalette()
+  })
+
   const TABLE = '| A | B |\n| --- | --- |\n|  |  |\n'
   const TOOLS: Array<
     [id: string, text: string, run: () => void, key?: string]
   > = [
     ['bold', 'B', () => wrap('**', '**', 'bold'), 'b'],
     ['italic', 'I', () => wrap('*', '*', 'italic'), 'i'],
+    ['strike', 'S', () => wrap('~~', '~~', labels.tools.strike || 'text')],
+    ['mark', 'ab', () => wrap('==', '==', labels.tools.mark || 'text')],
+    ['color', 'A', togglePalette],
     ['heading', 'H', () => prefixLines('## ')],
     ['link', '🔗', () => wrap('[', '](https://)', 'text'), 'k'],
     ['code', '</>', codeTool],
@@ -160,6 +237,7 @@ export function createEditor(opts: EditorOptions) {
     tools.append(btn)
     if (key) shortcuts[key] = run
   })
+  tools.append(palette)
 
   /* ---------- paste a picture ---------- */
   const two = (n: number) => String(n).padStart(2, '0')
@@ -328,6 +406,10 @@ export function createEditor(opts: EditorOptions) {
         e.preventDefault()
         e.stopPropagation()
         shortcuts[e.key.toLowerCase()]()
+      } else if (e.key === 'Escape' && paletteOpen()) {
+        e.preventDefault()
+        e.stopPropagation()
+        closePalette()
       } else if (e.key === 'Escape' && document.activeElement === ta) {
         // leave textarea focus first; a second Esc closes is too surprising
         ta.blur()
@@ -356,6 +438,7 @@ export function createEditor(opts: EditorOptions) {
   function close() {
     if (!editing) return
     editing = false
+    closePalette()
     panel.hide()
     document.body.classList.remove(className.EDITING)
   }

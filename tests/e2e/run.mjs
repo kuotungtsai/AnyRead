@@ -41,6 +41,7 @@ const SPECS = {
   closemd: () => [w('histtest'), out('closemd')], // Close (Esc) for a file in the folder page
   cols: () => [w('cols'), out('cols')], // the folder page as a project: the left column is its tree
   explore: () => [w('cols'), out('explore')], // "Browse all folders": the left column is the folder above
+  edittools: () => [w('edittest'), out('edittools')], // the editor's strikethrough, highlight and color buttons
   demo: () => [w('handbook'), out('demo')], // the demo (pnpm demo) works end to end
   csv: () => [w('csvtest')], // CSV / TSV / Excel in the pane and on the table page
   esc: () => [w('demo'), out('esc')], // Esc closes the split pane

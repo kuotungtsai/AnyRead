@@ -635,6 +635,28 @@ export function makeFixtures(root) {
   put('escraw/doc.pdf', samplePdf('Made-up PDF for the Esc test'))
   put('escraw/a.md', '# A\n\nA plain page.\n')
 
+  // hltest: a word that comes back in every kind of block, for "Highlight"
+  put(
+    'hltest/doc.md',
+    [
+      '# Sync notes',
+      '',
+      'The sync service runs every minute. A Sync can be started by hand.',
+      '',
+      '- the sync **service** log',
+      '- nothing here',
+      '',
+      '| Step | What |',
+      '| --- | --- |',
+      '| 1 | start a SYNC |',
+      '',
+      '```',
+      'sync --now',
+      '```',
+      '',
+    ].join('\n'),
+  )
+
   // edittest: words for the editor's formatting buttons
   put(
     'edittest/note.md',

@@ -50,6 +50,7 @@ const SPECS = {
   folder: () => [w('demo'), w('demo2'), out('folder')], // folder page: files, .txt, sub folders
   filesup: () => [w('demo'), out('filesup')], // the side bar's Files tab: ↑ stops at the drive
   filesdir: () => [w('demo'), out('filesdir')], // the Files tab: a folder's name opens its folder page
+  highlight: () => [w('hltest'), out('highlight')], // select words, "Highlight" marks them all, on the screen only
   hist: () => [w('histtest'), out('hist')], // Back / Forward on the folder page
   mainlinks: () => [w('linktest'), out('mainlinks')], // other local links open a new tab
   math: () => [w('mathtest'), out('math')], // $, $$, ```math and $`...`$ formulas

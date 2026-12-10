@@ -48,6 +48,7 @@ import { isPageName } from '@/core/file-types'
 import { exportHtml, printPage } from '@/core/export'
 import { applyCustomCss, applyReading } from '@/core/reading'
 import { rememberPage } from '@/core/recent'
+import { createHighlighter } from '@/core/highlight'
 import { writeText } from '@/shared'
 import '@/style/index.less'
 
@@ -194,6 +195,20 @@ function main(data: Data) {
   let editor: ReturnType<typeof createEditor> = null
   const contentRender = mdRenderer(mdContent)
   contentRender(mdRaw)
+
+  /* select words and highlight them everywhere, on the screen only */
+  const highlighter = createHighlighter(
+    mdContent.ele,
+    {
+      add: localize('highlight_add'),
+      remove: localize('highlight_remove'),
+      done: localize('highlight_done'),
+    },
+    text => toast(text),
+  )
+  globalEvent.on('contentRendered', (target: HTMLElement) => {
+    if (target === mdContent.ele) highlighter.reapply()
+  })
 
   /* advanced markdown config changed in the options page */
   chrome.storage.onChanged.addListener((changes, area) => {
@@ -738,6 +753,7 @@ function main(data: Data) {
     window.addEventListener('message', e => {
       if (e.source !== window.parent || e.data?.type !== 'anyread:esc') return
       if (document.querySelector(`.${className.MODAL}`)) return
+      if (highlighter.isOpen) return highlighter.close()
       if (preview.isOpen) preview.close()
       else if (nothingOpen()) closeFile()
     })

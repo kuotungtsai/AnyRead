@@ -50,13 +50,14 @@ READ
 • Word and PowerPoint files show their text, tables and pictures, and each slide with its speaker notes
 • Data and settings files are shown with syntax highlighting; JSON is laid out to be readable
 • Plain text, code and diagram files open in the pane too
+• Select text to highlight it everywhere in the document (on screen only; the file is not changed)
 • Font size, text width, line height and your own CSS
 • Export to PDF (print) or to a single HTML file
 
 EDIT
 • Alt+Shift+E opens a split editor with live preview
 • Ctrl+S saves back to the file you choose
-• Formatting buttons and shortcuts; paste a picture to save it next to the document
+• Formatting buttons and shortcuts, including strikethrough, highlight and text color; paste a picture to save it next to the document
 
 RICH MARKDOWN
 • Mermaid diagrams
@@ -118,13 +119,14 @@ AnyRead 讓你在 Chrome 裡瀏覽電腦上的資料夾，直接看裡面的檔�
 • Word 和 PowerPoint 檔顯示文字、表格、圖片，簡報每張投影片連同講者備註
 • 資料檔和設定檔上色顯示，JSON 會自動排版
 • 純文字、程式碼和圖表檔也能在右半邊打開
+• 選取文字就能把整份文件裡相同的字都上螢光（只在畫面上，不改檔案）
 • 可調整字體大小、內容寬度、行距，也能加自己的 CSS
 • 匯出成 PDF（列印）或單一 HTML 檔
 
 編輯
 • Alt+Shift+E 開啟左右分割編輯器，右邊即時預覽
 • Ctrl+S 存回你選擇的檔案
-• 格式工具列與快捷鍵；貼上圖片會存在文件旁邊
+• 格式工具列與快捷鍵，包括刪除線、螢光筆、文字顏色；貼上圖片會存在文件旁邊
 
 豐富的 Markdown
 • Mermaid 圖表
